@@ -65,10 +65,10 @@ Material:
     m_Floats:
     - _ISMASKED: 1
     - _MaskRotation: -90
-    - _Opacity: 0.2
+    - _Opacity: 0.09
     - _Rotation: 0
     m_Colors:
-    - _Color: {r: 1, g: 0.20549604, b: 0, a: 1}
-    - _Direction: {r: 0, g: 0.06, b: 0, a: 0}
+    - _Color: {r: 2, g: 0.4109921, b: 0, a: 1}
+    - _Direction: {r: -0.06, g: 0.06, b: 0, a: 0}
     - _Tiling: {r: 18, g: 6, b: 0, a: 0}
   m_BuildTextureStacks: []
