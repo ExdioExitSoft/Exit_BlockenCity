@@ -8,7 +8,7 @@ public class CharacterData : ScriptableObject
     [Header("기본 정보")]
     public string characterId;
     public string characterName;
-    public string characterName_eng;
+    public string characterName_CN;
 
     [TextArea(2, 3)]
     public string dialogue; // 캐릭터 한마디 (최대 55자)
@@ -43,7 +43,7 @@ public class CharacterData : ScriptableObject
 
     public string CharacterId => characterId;
     public string CharacterName => characterName;
-    public string CharacterNameEng => characterName_eng;
+    public string CharacterNameEng => characterName_CN;
     public string Dialogue => dialogue;
 
     public Sprite Portrait => portrait;
