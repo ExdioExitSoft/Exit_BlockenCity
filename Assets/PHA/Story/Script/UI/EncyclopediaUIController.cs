@@ -49,12 +49,11 @@ public class EncyclopediaUIController : MonoBehaviour
     [Header("캐릭터 기본 UI")]
     public Image characterPortraitImage;
     public TMP_Text characterNameText;
-    public Text characterEnglishNameText;
+    public Text characteCNNameText;
     public TMP_Text dialogueText;
     public TMP_Text ageText;
     public TMP_Text jobText;
-    public TMP_Text heightText;
-    public TMP_Text weightText;
+    public TMP_Text SizeText;
     public TMP_Text notesText;
 
     [Header("스토리 UI")]
@@ -66,32 +65,30 @@ public class EncyclopediaUIController : MonoBehaviour
     public TMP_Text[] relationCommentTexts;
 
     private int currentCharacterIndex = 0;
-    private bool isInitialized = false;
 
     [Header("세력 우호도 UI")]
     [SerializeField] private TMP_Text factionRelationshipText;
     [SerializeField] private RelationshipType[] factionRelationshipTypes;
+
+    private bool isFirstOpen = true;
 
     private void Awake()
     {
         InitCategoryButtons();
         InitFactionButtons();
         InitCharacterButtons();
-        isInitialized = true;
     }
 
-    private void OnEnable()
+    public void OpenEncyclopedia()
     {
-        if (!isInitialized)
-            return;
-
         ResetToDefault();
-    }
 
-    private void Start()
-    {
-        UnlockAllEncyclopedia();
-        ResetToDefault();
+        // 테스트용 전체 해금
+        if (isFirstOpen)
+        {
+            UnlockAllEncyclopedia();
+            isFirstOpen = false;
+        }
     }
 
     /// <summary>
@@ -107,6 +104,13 @@ public class EncyclopediaUIController : MonoBehaviour
 
         previousFactionIndex = -1;
         currentFactionIndex = -1;
+        currentCharacterIndex = 0;
+
+        // 모든 카테고리 버튼 상태 초기화
+        for (int i = 0; i < categoryButtons.Length; i++)
+        {
+            SetCategoryButtonState(i, false);
+        }
 
         SelectCategory(0);
     }
@@ -232,8 +236,10 @@ public class EncyclopediaUIController : MonoBehaviour
         Transform active = root.transform.Find("BTN_Active");
         Transform inactive = root.transform.Find("BTN_Inactive");
 
-        if (animator != null)
+        if (animator != null && animator.isActiveAndEnabled)
+        {
             animator.Play(isActive ? "Active" : "Inactive");
+        }
 
         if (active != null)
             active.gameObject.SetActive(!isActive);
@@ -290,8 +296,10 @@ public class EncyclopediaUIController : MonoBehaviour
         Transform active = root.transform.Find("BTN_Active");
         Transform inactive = root.transform.Find("BTN_Inactive");
 
-        if (animator != null)
+        if (animator != null && animator.isActiveAndEnabled)
+        {
             animator.Play(isActive ? "Active" : "Inactive");
+        }
 
         if (active != null)
             active.gameObject.SetActive(!isActive);
@@ -302,7 +310,7 @@ public class EncyclopediaUIController : MonoBehaviour
 
     public void SelectCharacter(int characterIndex)
     {
-        if (currentCharacterIndex == characterIndex && characterDetailPage.activeSelf)
+        if (currentCharacterIndex == characterIndex && characterDetailPage.activeInHierarchy)
         {
             characterDetailPage.SetActive(false);
             return;
@@ -413,8 +421,8 @@ public class EncyclopediaUIController : MonoBehaviour
             if (characterNameText != null)
                 characterNameText.text = character.characterName;
 
-            if (characterEnglishNameText != null)
-                characterEnglishNameText.text = character.characterName_eng;
+            if (characteCNNameText != null)
+                characteCNNameText.text = character.characterName_CN;
 
             if (dialogueText != null)
                 dialogueText.text = character.dialogue;
@@ -425,11 +433,8 @@ public class EncyclopediaUIController : MonoBehaviour
             if (jobText != null)
                 jobText.text = character.job;
 
-            if (heightText != null)
-                heightText.text = character.height.ToString("0") + "cm";
-
-            if (weightText != null)
-                weightText.text = character.weight.ToString("0") + "kg";
+            if (SizeText != null)
+                SizeText.text = $"{character.height:0}cm / {character.weight:0}kg";
 
             if (notesText != null)
                 notesText.text = character.notes;
@@ -445,8 +450,8 @@ public class EncyclopediaUIController : MonoBehaviour
             if (characterNameText != null)
                 characterNameText.text = "???";
 
-            if (characterEnglishNameText != null)
-                characterEnglishNameText.text = "Unknown";
+            if (characteCNNameText != null)
+                characteCNNameText.text = "Unknown";
 
             if (dialogueText != null)
                 dialogueText.text = "아직 해금되지 않은 인물입니다.";
@@ -457,11 +462,8 @@ public class EncyclopediaUIController : MonoBehaviour
             if (jobText != null)
                 jobText.text = "???";
 
-            if (heightText != null)
-                heightText.text = "???";
-
-            if (weightText != null)
-                weightText.text = "???";
+            if (SizeText != null)
+                SizeText.text = "???";
 
             if (notesText != null)
                 notesText.text = "도감 정보가 잠겨 있습니다.";

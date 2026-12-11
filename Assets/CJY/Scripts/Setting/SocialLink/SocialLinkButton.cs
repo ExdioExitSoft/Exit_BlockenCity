@@ -1,13 +1,49 @@
+
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class SocialLinkButton : MonoBehaviour
 {
-    [SerializeField] private SocialLinkType linkType;
+    [Header("Social Link Buttons")]
+    [SerializeField] private Button instagramButton;
+    [SerializeField] private Button blogButton;
+    [SerializeField] private Button twitterButton;
+
+    [Header("Social Link Data")]
     [SerializeField] private SocialLinkData linkData;
 
-    public void OpenLink()
+    private void Awake()
+    {
+        instagramButton.onClick.AddListener(OpenInstagram);
+        blogButton.onClick.AddListener(OpenBlog);
+        twitterButton.onClick.AddListener(OpenTwitter);
+    }
+
+    private void OnDestroy()
+    {
+        instagramButton.onClick.RemoveListener(OpenInstagram);
+        blogButton.onClick.RemoveListener(OpenBlog);
+        twitterButton.onClick.RemoveListener(OpenTwitter);
+    }
+
+    private void OpenInstagram()
+    {
+        OpenLink(SocialLinkType.Instagram);
+    }
+
+    private void OpenBlog()
+    {
+        OpenLink(SocialLinkType.Blog);
+    }
+
+    private void OpenTwitter()
+    {
+        OpenLink(SocialLinkType.Twitter);
+    }
+
+    public void OpenLink(SocialLinkType linkType)
     {
         string url = linkData.GetUrl(linkType);
 
@@ -20,4 +56,3 @@ public class SocialLinkButton : MonoBehaviour
         Application.OpenURL(url);
     }
 }
-

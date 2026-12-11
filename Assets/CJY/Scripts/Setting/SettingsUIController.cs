@@ -1,9 +1,23 @@
+
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class SettingsResetButton : MonoBehaviour
 {
+    [SerializeField] private Button resetButton;
+
+    private void Awake()
+    {
+        resetButton.onClick.AddListener(ResetAllSettings);
+    }
+
+    private void OnDestroy()
+    {
+        resetButton.onClick.RemoveListener(ResetAllSettings);
+    }
+
     // 초기화 버튼 클릭 시 실행할 함수
     public void ResetAllSettings()
     {

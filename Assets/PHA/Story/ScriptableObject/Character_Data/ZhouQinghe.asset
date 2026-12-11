@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   characterId: Char_YeSeo_02
   characterName: "\uC8FC \uCCAD\uD654"
-  characterName_eng: "\u5468\u6E05\u548C"
+  characterName_CN: "\u5468\u6E05\u548C"
   dialogue: "\uB05D\uAE4C\uC9C0 \uB4E4\uC5B4\uC8FC\uB294 \uAC83\uB3C4, \uB204\uAD70\uAC00\uB294
     \uD574\uC57C \uD560 \uC77C\uC774\uB2C8\uAE4C\uC694."
   portrait: {fileID: 21300000, guid: 75ce76f45c148ac4fade57f3115597e3, type: 3}
