@@ -1,14 +1,14 @@
+
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.UI;
 using TMPro;
 
 public class LobbyMonthInitializer : MonoBehaviour
 {
     [Header("Test Option")]
-    public bool useTestMonth = false;   // 테스트 모드 여부
-    public int testMonth = 1;           // 테스트용 월
+    public bool useTestMonth = false;
+    public int testMonth = 1;
 
     [Header("Runtime")]
     public int currentMonth = 1;
@@ -47,42 +47,6 @@ public class LobbyMonthInitializer : MonoBehaviour
     {
         GameObstacleSystem.Instance.SelectObstacleForMonth(month);
 
-        var obstacle = GameObstacleSystem.Instance.GetSelectedObstacle();
         uiText.text = $"{month}";
-        //uiText.text = $"{month}월 방해물: {obstacle.type}";
-
-        // 신문 시스템: 확정된 날씨를 바탕으로 뉴스 UI 업데이트
-        if (WeatherNewsSystem.Instance != null)
-        {
-            WeatherNewsSystem.Instance.ShowTodayNews();
-        }
-        else
-        {
-            Debug.LogWarning("[LobbyMonthInitializer] WeatherNewsSystem이 씬에 없습니다!");
-        }
-
-        //if (StoryNewsSystem.Instance != null)
-        //{
-        //    StoryNewsSystem.Instance.ShowStoryNews(month);
-        //}
-        //else
-        //{
-        //    Debug.LogWarning("[LobbyMonthInitializer] StoryNewsSystem이 씬에 없습니다!");
-        //}
-    }
-
-    /// <summary>
-    /// 로비의 신문 버튼(Button) OnClick 이벤트에 연결할 함수
-    /// </summary>
-    public void OnClickNewspaperButton()
-    {
-        if (StoryNewsSystem.Instance != null)
-        {
-            StoryNewsSystem.Instance.ShowStoryNews(currentMonth);
-        }
-        else
-        {
-            Debug.LogWarning("[LobbyMonthInitializer] StoryNewsSystem이 씬에 없습니다!");
-        }
     }
 }

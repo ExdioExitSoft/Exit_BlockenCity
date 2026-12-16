@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   characterId: Char_Danwol_01
   characterName: "\uB9AC \uC2DC\uD654"
-  characterName_eng: "\u674E\u8A69\u83EF"
+  characterName_CN: "\u674E\u8A69\u83EF"
   dialogue: "\uAC10\uC815\uC740 \uD310\uB2E8\uC744 \uD750\uB9AC\uAC8C \uD569\uB2C8\uB2E4.
     \uBCF4\uACE0\uB294 \uC0AC\uC2E4\uB9CC\uC73C\uB85C \uCDA9\uBD84\uD569\uB2C8\uB2E4."
   portrait: {fileID: 21300000, guid: 53d6b5e510d18bc4d931582d60120b09, type: 3}
