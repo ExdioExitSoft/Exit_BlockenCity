@@ -1,4 +1,7 @@
+
 using UnityEngine;
+using UnityEngine.UI;
+using UnityEngine.Events;
 
 public class ShopUIController : MonoBehaviour
 {
@@ -21,11 +24,56 @@ public class ShopUIController : MonoBehaviour
     private ItemData bombItem;
 
 
+    [Header("Item Buttons")]
+    [SerializeField]
+    private Button undoButton;
+
+    [SerializeField]
+    private Button bottomLayerClearButton;
+
+    [SerializeField]
+    private Button bombButton;
+
+
+    [Header("Faction Buttons")]
+    [SerializeField]
+    private Button danwolButton;
+
+    [SerializeField]
+    private Button yaseoButton;
+
+    [SerializeField]
+    private Button hongryeonButton;
+
+
+    [Header("Broker UI")]
+    [SerializeField]
+    private Button brokerButton;
+
+    [SerializeField]
+    private Button brokerCloseButton;
+
+    [SerializeField]
+    private GameObject brokerPanel;
+
+
     private void Awake()
     {
         FindReferences();
+
+        RegisterButtonEvents();
     }
 
+
+    private void OnDestroy()
+    {
+        UnregisterButtonEvents();
+    }
+
+
+    // =====================================================
+    // 참조 찾기
+    // =====================================================
 
     private void FindReferences()
     {
@@ -40,6 +88,182 @@ public class ShopUIController : MonoBehaviour
         {
             characterPresenter =
                 FindObjectOfType<ShopCharacterPresenter>();
+        }
+    }
+
+
+    // =====================================================
+    // 버튼 이벤트 등록
+    // =====================================================
+
+    private void RegisterButtonEvents()
+    {
+        // 일반 아이템
+        AddButtonListener(
+            undoButton,
+            OnClickBuyUndo
+        );
+
+        AddButtonListener(
+            bottomLayerClearButton,
+            OnClickBuyBottomLayerClear
+        );
+
+        AddButtonListener(
+            bombButton,
+            OnClickBuyBomb
+        );
+
+
+        // 세력 우호도
+        AddButtonListener(
+            danwolButton,
+            OnClickDanwol
+        );
+
+        AddButtonListener(
+            yaseoButton,
+            OnClickYaseo
+        );
+
+        AddButtonListener(
+            hongryeonButton,
+            OnClickHongryeon
+        );
+
+
+        // 브로커 열기 / 닫기
+        AddButtonListener(
+            brokerButton,
+            OnClickBroker
+        );
+
+        AddButtonListener(
+            brokerCloseButton,
+            OnClickCloseBroker
+        );
+    }
+
+
+    // =====================================================
+    // 버튼 이벤트 해제
+    // =====================================================
+
+    private void UnregisterButtonEvents()
+    {
+        // 일반 아이템
+        RemoveButtonListener(
+            undoButton,
+            OnClickBuyUndo
+        );
+
+        RemoveButtonListener(
+            bottomLayerClearButton,
+            OnClickBuyBottomLayerClear
+        );
+
+        RemoveButtonListener(
+            bombButton,
+            OnClickBuyBomb
+        );
+
+
+        // 세력 우호도
+        RemoveButtonListener(
+            danwolButton,
+            OnClickDanwol
+        );
+
+        RemoveButtonListener(
+            yaseoButton,
+            OnClickYaseo
+        );
+
+        RemoveButtonListener(
+            hongryeonButton,
+            OnClickHongryeon
+        );
+
+
+        // 브로커 열기 / 닫기
+        RemoveButtonListener(
+            brokerButton,
+            OnClickBroker
+        );
+
+        RemoveButtonListener(
+            brokerCloseButton,
+            OnClickCloseBroker
+        );
+    }
+
+
+    private void AddButtonListener(
+        Button button,
+        UnityAction action)
+    {
+        if (button != null)
+        {
+            button.onClick.AddListener(action);
+        }
+        else
+        {
+            Debug.LogWarning(
+                $"[ShopUI] 버튼이 연결되지 않았습니다: " +
+                $"{action.Method.Name}",
+                this
+            );
+        }
+    }
+
+
+    private void RemoveButtonListener(
+        Button button,
+        UnityAction action)
+    {
+        if (button != null)
+        {
+            button.onClick.RemoveListener(action);
+        }
+    }
+
+
+    // =====================================================
+    // 브로커 UI 열기
+    // =====================================================
+
+    public void OnClickBroker()
+    {
+        FindReferences();
+
+
+        // 브로커 패널 활성화
+        if (brokerPanel != null)
+        {
+            brokerPanel.SetActive(true);
+        }
+
+
+        // 브로커 캐릭터 및 대사 전환
+        if (characterPresenter != null)
+        {
+            characterPresenter.PlayBrokerGreeting();
+        }
+    }
+
+
+    // =====================================================
+    // 브로커 UI 닫기
+    // =====================================================
+
+    public void OnClickCloseBroker()
+    {
+        FindReferences();
+
+        // 상점 캐릭터 및 대사 복구
+        if (characterPresenter != null)
+        {
+            characterPresenter.PlayShopRepurchasePrompt();
         }
     }
 

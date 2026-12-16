@@ -14,6 +14,9 @@ public class EncyclopediaUIController : MonoBehaviour
     [SerializeField] private GameObject newspaperPopUps;
     [SerializeField] private GameObject detailReport; // 상세 보고서 오브젝트
 
+    [Header("신문 도감 UI")]
+    [SerializeField] private NewsBookUI newsBookUI;
+
     [Header("전체 데이터")]
     public FactionData[] factions;
 
@@ -70,6 +73,10 @@ public class EncyclopediaUIController : MonoBehaviour
     [SerializeField] private TMP_Text factionRelationshipText;
     [SerializeField] private RelationshipType[] factionRelationshipTypes;
 
+    [Header("도감 Canvas")]
+    [SerializeField] private GameObject encyclopediaCanvas;
+
+
     private bool isFirstOpen = true;
 
     private void Awake()
@@ -79,8 +86,28 @@ public class EncyclopediaUIController : MonoBehaviour
         InitCharacterButtons();
     }
 
+    private void OnEnable()
+    {
+        UIManager.OnCanvasOpened += HandleCanvasOpened;
+    }
+
+    private void OnDisable()
+    {
+        UIManager.OnCanvasOpened -= HandleCanvasOpened;
+    }
+
+    private void HandleCanvasOpened(GameObject openedCanvas)
+    {
+        if (openedCanvas != encyclopediaCanvas)
+            return;
+
+        OpenEncyclopedia();
+    }
+
     public void OpenEncyclopedia()
     {
+        Debug.Log("[Wiki] 도감 초기화 시작", this);
+
         ResetToDefault();
 
         // 테스트용 전체 해금
@@ -89,7 +116,10 @@ public class EncyclopediaUIController : MonoBehaviour
             UnlockAllEncyclopedia();
             isFirstOpen = false;
         }
+
+        Debug.Log("[Wiki] 도감 초기화 완료", this);
     }
+
 
     /// <summary>
     /// 도감을 처음 열거나 껐다 켤 때 기본 상태(카테고리 0번, 세력 0번)로 리셋합니다.
@@ -106,8 +136,8 @@ public class EncyclopediaUIController : MonoBehaviour
         currentFactionIndex = -1;
         currentCharacterIndex = 0;
 
-        // 모든 카테고리 버튼 상태 초기화
-        for (int i = 0; i < categoryButtons.Length; i++)
+        // 기본 카테고리를 제외한 모든 카테고리 버튼 상태 초기화
+        for (int i = 1; i < categoryButtons.Length; i++)
         {
             SetCategoryButtonState(i, false);
         }
@@ -161,28 +191,29 @@ public class EncyclopediaUIController : MonoBehaviour
         }
     }
 
+
     public void SelectCategory(int categoryIndex)
     {
         if (categoryIndex < 0 || categoryIndex >= categoryButtons.Length)
             return;
 
-        // 이미 선택된 카테고리를 눌렀으면 무시 (단, 초기 진입시 -1일 때는 실행)
+        // 이미 선택된 카테고리를 눌렀으면 무시
         if (categoryIndex == currentCategory && previousCategory != -1)
             return;
 
         previousCategory = currentCategory;
         currentCategory = categoryIndex;
 
-        // 1. 이전 카테고리 버튼 복구 (Inactive)
+        // 이전 카테고리 버튼 복구
         if (previousCategory != -1 && previousCategory != currentCategory)
         {
             SetCategoryButtonState(previousCategory, false);
         }
 
-        // 2. 현재 카테고리 버튼 선택 (Active)
+        // 현재 카테고리 버튼 선택
         SetCategoryButtonState(currentCategory, true);
 
-        // 팝업 및 상세보고서 전환 (0: 세력 카테고리, 1: 신문 카테고리)
+        // 팝업 및 상세 보고서 전환
         if (factionPopUps != null)
             factionPopUps.SetActive(currentCategory == 0);
 
@@ -192,12 +223,24 @@ public class EncyclopediaUIController : MonoBehaviour
         if (detailReport != null)
             detailReport.SetActive(currentCategory == 0);
 
-        // 세력 카테고리(0번)로 들어올 때, 세력 버튼들의 Visual 상태를 단월국(0번) 기준으로 완벽 동기화
+        // 신문 도감 UI 갱신
+        if (newsBookUI != null)
+        {
+            newsBookUI.CloseNewsPopup();
+
+            if (currentCategory == 1)
+            {
+                newsBookUI.UpdateBookUI();
+            }
+        }
+
+        // 세력 카테고리 초기화
         if (currentCategory == 0)
         {
             ResetFactionButtonsToDefault();
         }
     }
+
 
     /// <summary>
     /// 세력 카테고리로 전환될 때 단월국(0번) 세력을 기본 선택하고
@@ -310,7 +353,8 @@ public class EncyclopediaUIController : MonoBehaviour
 
     public void SelectCharacter(int characterIndex)
     {
-        if (currentCharacterIndex == characterIndex && characterDetailPage.activeInHierarchy)
+        if (currentCharacterIndex == characterIndex &&
+            characterDetailPage.activeInHierarchy)
         {
             characterDetailPage.SetActive(false);
             return;
